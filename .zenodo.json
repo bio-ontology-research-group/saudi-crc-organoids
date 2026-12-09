@@ -1,0 +1,16 @@
+{
+  "title": "Analysis code of: Tumour content, fidelity and drug response of colorectal cancer organoids from Saudi patients",
+  "upload_type": "software",
+  "description": "Pipeline configurations, launch scripts and analysis scripts (exome, long-read, RNA, proteomics, drug screen, Raman spectroscopy) of the Saudi colorectal cancer organoid paper. The README maps each section of the Supplementary Methods to its code and tool versions. No patient data are included.",
+  "creators": [
+    {"name": "Hoehndorf, Robert", "affiliation": "King Abdullah University of Science and Technology", "orcid": "0000-0001-8149-5890"},
+    {"name": "Moretti, Manola", "affiliation": "King Abdullah University of Science and Technology"},
+    {"name": "Alhattab, Dana", "affiliation": "King Abdullah University of Science and Technology", "orcid": "0000-0002-0509-6182"}
+  ],
+  "license": "BSD-3-Clause",
+  "access_right": "open",
+  "keywords": ["colorectal cancer", "patient-derived organoids", "exome sequencing", "RNA sequencing", "nanopore sequencing", "drug screening", "Raman spectroscopy"],
+  "related_identifiers": [
+    {"relation": "isSupplementTo", "identifier": "http://phenomebrowser.net/crc-organoids/", "resource_type": "dataset"}
+  ]
+}
