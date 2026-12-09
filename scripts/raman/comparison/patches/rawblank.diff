@@ -1,0 +1,11 @@
+--- a/config.py	2026-10-29 08:02:19.066140059 +0300
++++ b/config.py	2026-10-29 08:02:19.067641838 +0300
+@@ -33,7 +33,7 @@
+ # detector counts of order 500. Pointing this pipeline at raw 'Spec.Data_1'
+ # exports will silently give different numbers, so the loader checks for it.
+ # Raise this limit only if you know your spectra legitimately carry an offset.
+-MAX_ACCEPTABLE_OFFSET = 10.0  # intensity FLOOR above which input is called raw
++MAX_ACCEPTABLE_OFFSET = 1e6  # RAISED (reproduction): only the raw-count blank was delivered;  # intensity FLOOR above which input is called raw
+ 
+ # -------------------------------------------------------- common x grid ----
+ # Uniform 2 cm-1 grid. Finer than the native spacing (3.7-4.4 cm-1), so

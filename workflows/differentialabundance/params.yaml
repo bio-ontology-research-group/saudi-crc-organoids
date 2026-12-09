@@ -1,0 +1,43 @@
+# nf-core/differentialabundance 2.0.0 — paired DESeq2 DE for the CRC organoid cohort.
+# Design: ~ patient + condition  (blocking=patient set per-contrast in de_contrasts.csv).
+# Each contrast is fit only on its participating, completely-paired patients
+# (differential_subset_to_contrast_samples=true), so the within-patient block is estimable.
+
+input:    /encrypted/e3008/organoid/workflows/de/de_observations.csv
+contrasts: /encrypted/e3008/organoid/workflows/de/de_contrasts.csv
+matrix:   /encrypted/e3008/organoid/workflows/de/gene_counts.tsv
+outdir:   /encrypted/e3008/organoid/analysis/rna_de
+
+study_type:         rnaseq
+differential_method: deseq2
+
+# Feature annotation supplied directly from the rnaseq matrix's own gene_id/gene_name
+# columns — avoids the GENCODE gene_type vs. expected gene_biotype mismatch in GTF parsing.
+features:               /encrypted/e3008/organoid/workflows/de/features.tsv
+features_id_col:        gene_id
+features_name_col:      gene_name
+features_metadata_cols: gene_id,gene_name
+
+observations_id_col: sample
+
+# Pin the exploratory grouping to a clean 4-level variable (every level has >=11 samples);
+# the default 'auto_pca' selected a grouping with a singleton level, which crashed the
+# report's outlier-detection cor() (shinyngs::madScore). DESeq2 results are unaffected.
+exploratory_main_variable: sample_type
+
+# Skip the report's 'outlier' module: its shinyngs::madScore cor() crashes on this cohort's
+# group structure (a contrast grouping yields a single-column matrix). DESeq2 results and all
+# other report sections (PCA, clustering, volcano, DE tables) are unaffected.
+disable_report_modules: outlier
+
+# Each contrast uses only the samples whose grouping value is in {reference,target}
+# (drops the blank-group samples and unpaired patients) — required for the paired block.
+differential_subset_to_contrast_samples: true
+
+# DESeq2 paired model: report shrunk LFCs, VST for exploratory plots.
+deseq2_shrink_lfc: true
+deseq2_vs_method:  vst
+
+# Significance thresholds for the report tables.
+differential_max_qval:       0.05
+differential_min_fold_change: 2.0

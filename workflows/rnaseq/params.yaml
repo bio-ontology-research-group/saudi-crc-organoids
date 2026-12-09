@@ -1,0 +1,12 @@
+# nf-core/rnaseq 3.26.0 — uniform re-quantification of all three RNA runs
+# (250918 + 251007 + 260405) -> one consistent count matrix. 105 lane-rows / 74 libraries.
+# RNA uses GENCODE GRCh38 (fasta + GTF); STAR/Salmon indices are built once and saved.
+input:        /encrypted/e3008/organoid/workflows/rnaseq/rnaseq_samplesheet.csv
+outdir:       /encrypted/e3008/organoid/analysis/rna
+fasta:        /encrypted/e3008/organoid/refs/gencode/GRCh38.primary_assembly.genome.fa
+gtf:          /encrypted/e3008/organoid/refs/gencode/gencode.v47.primary_assembly.annotation.gtf
+gencode:      true
+aligner:      star_salmon
+pseudo_aligner: salmon
+extra_salmon_quant_args: '--gcBias'
+save_reference: true

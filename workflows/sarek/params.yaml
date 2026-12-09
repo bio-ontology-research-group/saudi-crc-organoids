@@ -1,0 +1,33 @@
+# nf-core/sarek 3.8.1 — WES somatic + germline for the CRC organoid cohort.
+# 40 libraries (10 matched normals + 30 tumors: every cancer tissue + each organoid passage).
+input:        /encrypted/e3008/organoid/workflows/sarek/sarek_samplesheet.csv
+outdir:       /encrypted/e3008/organoid/analysis/wes
+genome:       GATK.GRCh38
+igenomes_base: /encrypted/e3008/organoid/refs/igenomes
+wes:          true
+# TruSeq Exome capture (Illumina DNA Prep with Enrichment). Official Illumina TruSeq Exome
+# manifest lifted to GRCh38 (213,885 regions).
+intervals:    /encrypted/e3008/organoid/raw/truseq_exome_grch38_truly_fixed.bed
+aligner:      bwa-mem
+# variant calling: somatic (Mutect2 + Strelka2), somatic SV (Manta), somatic CNV (CNVkit),
+# germline short (DeepVariant + HaplotypeCaller). Annotation (VEP) uses the staged release-115 cache.
+# NB: ASCAT dropped for now — it requires per-sample sex, which we don't yet have; CNVkit is
+# sex-free and standard for WES CNV. ASCAT can be added via -resume once sex is supplied.
+tools:        strelka,mutect2,manta,cnvkit,deepvariant,haplotypecaller,vep
+vep_cache:    /encrypted/e3008/organoid/refs/vep_cache
+vep_genome:   GRCh38
+vep_species:  homo_sapiens
+vep_cache_version: 115
+# Mutect2 uses the bundled af-only-gnomad germline resource + 1000g panel-of-normals (from igenomes).
+joint_germline: false
+# Null out igenomes references for tools we do NOT run (avoids strict schema file-existence checks;
+# we staged only the subset our selected tools need).
+bwamem2:            null
+dragmap:            null
+chr_dir:            null
+cf_chrom_len:       null
+mappability:        null
+msisensorpro_scan:  null
+msisensor2_models:  null
+ngscheckmate_bed:   null
+sentieon_dnascope_model: null
