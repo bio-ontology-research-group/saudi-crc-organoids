@@ -62,7 +62,8 @@ are available on request; see <http://phenomebrowser.net/crc-organoids/access/>.
 ## Citation
 
 Please cite the paper (reference to be added on publication) and the release of this
-repository that you used.
+repository that you used. All releases are archived at Zenodo:
+<https://doi.org/10.5281/zenodo.25012868>.
 
 ## Licence
 
